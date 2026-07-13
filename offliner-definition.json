@@ -1,0 +1,171 @@
+{
+  "offliner_id": "nptel",
+  "stdOutput": true,
+  "stdStats": true,
+  "flags": {
+    "url": {
+      "type": "string",
+      "required": true,
+      "title": "Course URL or ID",
+      "description": "NPTEL course page URL or Numerical ID (e.g., https://nptel.ac.in/courses/106106182)",
+      "alias": "u"
+    },
+    "output": {
+      "type": "string",
+      "required": false,
+      "title": "Output ZIM Path",
+      "description": "Path to the output ZIM file (e.g., /output/joy_of_python.zim). Defaults to auto-generated path based on course title.",
+      "alias": "o"
+    },
+    "skip_video": {
+      "type": "boolean",
+      "required": false,
+      "title": "Skip Videos",
+      "description": "Skip downloading video files (highly recommended for rapid testing or text-only archives)"
+    },
+    "limit_weeks": {
+      "type": "integer",
+      "required": false,
+      "title": "Limit Weeks",
+      "description": "Scrape and download only the first N weeks (useful for testing or partial builds)",
+      "min": 1
+    },
+    "max_resolution": {
+      "type": "integer",
+      "required": false,
+      "title": "Max Video Resolution",
+      "description": "Maximum video resolution to download (e.g., 480 or 720) to optimize output archive size",
+      "min": 144,
+      "max": 1080
+    },
+    "optimization_cache": {
+      "type": "url",
+      "required": false,
+      "title": "Optimization Cache URL",
+      "description": "S3 Storage URL including credentials and bucket (e.g. https://s3.us-east-1.wasabisys.com/?keyId=x&secretAccessKey=y&bucketName=z)",
+      "secret": true
+    },
+    "use_any_optimized_version": {
+      "type": "boolean",
+      "required": false,
+      "title": "Use any optimized version",
+      "description": "Use the cached files if present, whatever the version"
+    },
+    "title": {
+      "type": "string",
+      "required": false,
+      "title": "ZIM Title",
+      "description": "Custom title for your ZIM. Default to the scraped course title",
+      "minGraphemes": 1,
+      "maxGraphemes": 80
+    },
+    "description": {
+      "type": "string",
+      "required": false,
+      "title": "ZIM Description",
+      "description": "Description (up to 80 chars) for ZIM",
+      "minGraphemes": 1,
+      "maxGraphemes": 80
+    },
+    "long_description": {
+      "type": "string",
+      "required": false,
+      "title": "ZIM Long Description",
+      "description": "Long description (up to 4000 chars) for ZIM",
+      "minGraphemes": 1,
+      "maxGraphemes": 4000
+    },
+    "creator": {
+      "type": "string",
+      "required": false,
+      "title": "Content Creator",
+      "description": "Name of content creator/professor. Defaults to scraped professor's name"
+    },
+    "publisher": {
+      "type": "string",
+      "required": false,
+      "title": "Publisher",
+      "isPublisher": true,
+      "description": "Custom publisher name (ZIM metadata). \"openZIM\" otherwise"
+    },
+    "language": {
+      "type": "string",
+      "required": false,
+      "title": "Language",
+      "description": "ISO-639-3 (3 chars) language code of content (default: eng)"
+    },
+    "tags": {
+      "type": "string",
+      "required": false,
+      "title": "ZIM Tags",
+      "description": "List of comma-separated Tags for the ZIM file."
+    },
+    "profile": {
+      "type": "blob",
+      "kind": "image",
+      "required": false,
+      "title": "Profile Image",
+      "description": "Custom profile image for ZIM catalog illustration. Squared. Will be resized to 96x96px and 48x48px"
+    },
+    "institute_logo": {
+      "type": "blob",
+      "kind": "image",
+      "required": false,
+      "title": "Institute Logo Image",
+      "description": "Custom logo image for the coordinating institute. Shown in the top header of the offline app"
+    },
+    "main_color": {
+      "type": "string",
+      "required": false,
+      "title": "Main Color",
+      "description": "Custom hex primary theme color (e.g. #242f4c)."
+    },
+    "secondary_color": {
+      "type": "string",
+      "required": false,
+      "title": "Secondary Color",
+      "description": "Custom hex secondary theme color (e.g. #3f8cff)."
+    },
+    "concurrency": {
+      "type": "integer",
+      "required": false,
+      "title": "Concurrency",
+      "description": "Number of concurrent threads to use for downloading files",
+      "min": 1
+    }
+  },
+  "zimMetadata": [
+    {
+      "metadata": "Name",
+      "flag": "name"
+    },
+    {
+      "metadata": "Title",
+      "flag": "title"
+    },
+    {
+      "metadata": "Description",
+      "flag": "description"
+    },
+    {
+      "metadata": "LongDescription",
+      "flag": "long_description"
+    },
+    {
+      "metadata": "Creator",
+      "flag": "creator"
+    },
+    {
+      "metadata": "Publisher",
+      "flag": "publisher"
+    },
+    {
+      "metadata": "Language",
+      "flag": "language"
+    },
+    {
+      "metadata": "Illustration",
+      "flag": "profile"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nptel-offliner"
+dynamic = ["version"]
+description = "A Python tool to scrape NPTEL courses and package them offline into ZIM files for Kiwix"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0-or-later" }
+authors = [
+    { name = "openZIM contributors" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "requests>=2.28.0",
+    "beautifulsoup4>=4.11.0",
+    "yt-dlp>=2023.3.3",
+    "libzim>=3.4.0",
+    "click>=8.1.0",
+    "pyhumps>=3.8.0",
+    "kiwixstorage>=0.10.0",
+    "gdown>=6.1.0",
+    "Pillow>=9.0.0",
+]
+
+[project.scripts]
+nptel2zim = "scraper.cli:main"
+
+[tool.hatch.version]
+path = "scraper/__init__.py"
+
+[tool.hatch.envs.default]
+dependencies = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-mock>=3.10.0",
+]
+
+[tool.hatch.envs.default.scripts]
+nptel2zim = "python -m scraper.cli {args}"
+test = "pytest {args}"
+test-cov = "pytest --cov=scraper {args}"
+
+[tool.hatch.build.targets.wheel]
+packages = ["scraper"]
