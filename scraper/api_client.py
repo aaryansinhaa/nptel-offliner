@@ -1,11 +1,11 @@
-import os
-import re
-import requests
 import json
 import logging
-from urllib.parse import urljoin
+import os
+
+import requests
 
 logger = logging.getLogger("nptel2zim.api_client")
+
 
 class NptelApiClient:
     def __init__(self, cache_dir=None):
@@ -13,11 +13,13 @@ class NptelApiClient:
         if cache_dir:
             os.makedirs(cache_dir, exist_ok=True)
         self.session = requests.Session()
-        self.session.headers.update({
-            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36",
-            "Referer": "https://nptel.ac.in/",
-            "Origin": "https://nptel.ac.in"
-        })
+        self.session.headers.update(
+            {
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36",
+                "Referer": "https://nptel.ac.in/",
+                "Origin": "https://nptel.ac.in",
+            }
+        )
 
     def _get_cached_path(self, endpoint_name, course_id):
         if not self.cache_dir:
@@ -36,11 +38,13 @@ class NptelApiClient:
                     with open(cache_path, "r", encoding="utf-8") as f:
                         return json.load(f)
                 except Exception as e:
-                    logger.warning(f"Failed to read cache for {endpoint_name} / {course_id}: {e}")
+                    logger.warning(
+                        f"Failed to read cache for {endpoint_name} / {course_id}: {e}"
+                    )
 
         url = f"https://nptel.ac.in/api/{endpoint_name}/{course_id}"
         logger.info(f"Fetching API: {url}")
-        
+
         response = self.session.get(url)
         response.raise_for_status()
         data = response.json()
@@ -53,7 +57,9 @@ class NptelApiClient:
                     with open(cache_path, "w", encoding="utf-8") as f:
                         json.dump(data, f, indent=2, ensure_ascii=False)
                 except Exception as e:
-                    logger.warning(f"Failed to write cache for {endpoint_name} / {course_id}: {e}")
+                    logger.warning(
+                        f"Failed to write cache for {endpoint_name} / {course_id}: {e}"
+                    )
 
         return data
 
@@ -64,6 +70,7 @@ class NptelApiClient:
         logger.info(f"Downloading Google Drive file {file_id} to {dest_path}")
         os.makedirs(os.path.dirname(dest_path), exist_ok=True)
         import gdown
+
         try:
             res = gdown.download(id=file_id, output=dest_path, quiet=True)  # type: ignore
             if not res or not os.path.exists(dest_path):
@@ -81,7 +88,7 @@ class NptelApiClient:
         logger.info(f"Downloading file {url} to {dest_path}")
         response = self.session.get(url, stream=True)
         response.raise_for_status()
-        
+
         os.makedirs(os.path.dirname(dest_path), exist_ok=True)
         with open(dest_path, "wb") as f:
             for chunk in response.iter_content(chunk_size=8192):

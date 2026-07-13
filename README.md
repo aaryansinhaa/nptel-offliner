@@ -100,6 +100,33 @@ hatch run nptel2zim -- --url 106106182 --output output/my_course.zim
 
 ---
 
+# Docker
+
+You can build and run the app entirely in Docker.
+
+### Build the image
+```sh
+docker build -t nptel-offliner .
+```
+
+### Smoke test the container
+Verify that the CLI starts correctly:
+```sh
+docker run --rm nptel-offliner --help
+```
+
+### Run a scrape from Docker
+Mount the local `output/` directory so the generated `.zim` file is saved on your host:
+```sh
+docker run --rm \
+	-v "$PWD/output:/app/output" \
+	nptel-offliner \
+	--url 106106182 \
+```
+
+
+---
+
 # CLI Arguments Reference
 
 | CLI Option | Description |

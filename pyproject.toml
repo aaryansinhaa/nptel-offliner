@@ -37,6 +37,8 @@ path = "scraper/__init__.py"
 
 [tool.hatch.envs.default]
 dependencies = [
+    "black>=24.0.0",
+    "ruff>=0.6.0",
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
     "pytest-mock>=3.10.0",
@@ -46,6 +48,25 @@ dependencies = [
 nptel2zim = "python -m scraper.cli {args}"
 test = "pytest {args}"
 test-cov = "pytest --cov=scraper {args}"
+lint = "ruff check ."
+lint-fix = "ruff check --fix ."
+format = "black ."
+format-check = "black --check ."
 
 [tool.hatch.build.targets.wheel]
 packages = ["scraper"]
+
+[tool.black]
+line-length = 88
+target-version = ["py38"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["scraper"]

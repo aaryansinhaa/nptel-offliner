@@ -370,6 +370,7 @@ scraper/src/youtube2zim/zimui/
 
 # output dir
 output
+out-extracted
 
 # ignore all vscode, this is not standard configuration in this place
 .vscode
